@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "./colors.css";
+@import "./fonts.css";
+@plugin "@tailwindcss/forms";
+
+html {
+  color-scheme: light;
+}
+
+.is-hidden {
+  display: none !important;
+}

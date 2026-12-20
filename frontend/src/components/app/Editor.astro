@@ -1,0 +1,80 @@
+---
+// Fundations
+import Button from "@/components/fundations/elements/Button.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import { field } from "@/components/fundations/elements/field";
+---
+
+<div id="editor-empty" class="bg-muted/60 p-6">
+  <Text tag="h2" variant="displaySM" class="font-serif text-pretty">
+    <span class="block">Nothing open.</span>
+    <span class="block text-muted-foreground">Start a note, or pick one from the list.</span>
+  </Text>
+</div>
+<div id="editor" class="hidden">
+  <Text tag="h2" variant="displayMD" class="font-serif text-pretty">
+    <span class="block">The note.</span>
+    <span class="block text-muted-foreground">Text is saved on its own.</span>
+  </Text>
+  <Text id="message" tag="p" variant="textSM" class="mt-6 text-muted-foreground"></Text>
+  <div id="conflict" class="mt-6 hidden bg-muted/60 p-6">
+    <Text tag="p" variant="textBase" class="font-medium">Saved copy</Text>
+    <Text id="saved-title" tag="p" variant="textLG" class="mt-4 font-medium"></Text>
+    <Text id="saved-body" tag="p" variant="textSM" class="mt-2 whitespace-pre-wrap text-muted-foreground"></Text>
+    <div class="mt-6">
+      <Button id="use-saved" type="button" variant="muted" size="sm">Use the saved note</Button>
+    </div>
+  </div>
+  <div class="mt-8">
+    <label for="title" class="block text-xs font-medium text-foreground">Title</label>
+    <input id="title" name="title" maxlength="255" autocomplete="off" class:list={["mt-2 h-10", field]} />
+  </div>
+  <div class="mt-4">
+    <label for="body" class="block text-xs font-medium text-foreground">Note</label>
+    <textarea id="body" name="body" class:list={["mt-2 min-h-48 py-3", field]}></textarea>
+  </div>
+  <div class="mt-6">
+    <Button id="save" type="button">Save</Button>
+  </div>
+  <div class="mt-10">
+    <Text tag="p" variant="textSM" class="text-pretty text-muted-foreground">
+      Organize sends this note to the configured AI provider. You can edit the suggestion, and nothing is stored until you accept it.
+    </Text>
+    <div class="mt-4">
+      <Button id="organize" type="button" variant="muted">Organize</Button>
+    </div>
+  </div>
+  <div class="mt-6">
+    <button id="delete" type="button" class="text-sm font-medium text-muted-foreground hover:text-foreground">
+      Delete this note
+    </button>
+  </div>
+  <div class="mt-16">
+    <Text tag="h2" variant="displayMD" class="font-serif text-pretty">
+      <span class="block">The board.</span>
+      <span class="block text-muted-foreground">Order is the order you see.</span>
+    </Text>
+    <div id="board" class="mt-8 grid grid-cols-1 gap-1 lg:grid-cols-2"></div>
+    <Text id="board-empty" tag="p" variant="textSM" class="mt-8 text-muted-foreground">
+      No columns yet. The note text stays either way.
+    </Text>
+    <div class="mt-6">
+      <Button id="add-column" type="button" variant="muted">Add column</Button>
+    </div>
+  </div>
+  <div id="preview-wrap" class="mt-16 hidden">
+    <Text tag="h2" variant="displayMD" class="font-serif text-pretty">
+      <span class="block">A suggestion.</span>
+      <span class="block text-muted-foreground">Nothing is stored yet.</span>
+    </Text>
+    <div id="preview" class="mt-8 grid grid-cols-1 gap-1 lg:grid-cols-2"></div>
+    <div class="mt-6">
+      <Button id="accept" type="button">Accept</Button>
+    </div>
+    <div class="mt-4">
+      <button id="discard" type="button" class="text-sm font-medium text-muted-foreground hover:text-foreground">
+        Discard
+      </button>
+    </div>
+  </div>
+</div>

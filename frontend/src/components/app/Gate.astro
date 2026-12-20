@@ -1,0 +1,58 @@
+---
+// Fundations
+import Button from "@/components/fundations/elements/Button.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import { field } from "@/components/fundations/elements/field";
+---
+
+<section id="booting">
+  <Wrapper class="py-24">
+    <Text tag="p" variant="textLG" class="text-muted-foreground">Checking the session.</Text>
+  </Wrapper>
+</section>
+<section id="gate" class="hidden">
+  <Wrapper class="py-24">
+    <div class="max-w-xl">
+      <Text tag="h1" variant="displayXL" class="font-serif text-balance">
+        <span class="block">A private note.</span>
+        <span class="block text-muted-foreground">The original stays put.</span>
+      </Text>
+      <Text tag="p" variant="textLG" class="mt-6 text-pretty text-muted-foreground">
+        Sign up, write the note, and turn the messy parts into columns only when you ask.
+      </Text>
+      <div class="mt-10 bg-muted/60 p-6">
+        <form id="auth-form" class="flex flex-col gap-4">
+          <div>
+            <label for="username" class="block text-xs font-medium text-foreground">Username</label>
+            <input
+              id="username"
+              name="username"
+              autocomplete="username"
+              required
+              class:list={["mt-2 h-10", field]}
+            />
+          </div>
+          <div>
+            <label for="password" class="block text-xs font-medium text-foreground">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              required
+              class:list={["mt-2 h-10", field]}
+            />
+          </div>
+          <Button id="auth-submit" type="submit" class="w-full">Sign up</Button>
+        </form>
+        <Text tag="p" variant="textSM" class="mt-6 text-muted-foreground">
+          <button id="auth-switch" type="button" class="font-medium text-foreground">
+            Already have an account? Log in
+          </button>
+        </Text>
+        <Text id="auth-message" tag="p" variant="textSM" class="mt-4 text-muted-foreground" />
+      </div>
+    </div>
+  </Wrapper>
+</section>

@@ -1,0 +1,14 @@
+---
+import AppLayout from "@/layouts/AppLayout.astro";
+import Gate from "@/components/app/Gate.astro";
+import Workspace from "@/components/app/Workspace.astro";
+---
+
+<AppLayout>
+  <Gate />
+  <Workspace />
+</AppLayout>
+<script>
+  import { start } from "../scripts/app.js";
+  start();
+</script>

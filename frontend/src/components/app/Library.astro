@@ -1,0 +1,33 @@
+---
+// Fundations
+import Button from "@/components/fundations/elements/Button.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import { field } from "@/components/fundations/elements/field";
+---
+
+<div class="bg-muted/60 p-6">
+  <Text tag="h2" variant="displaySM" class="font-serif text-pretty">
+    <span class="block">Your notes.</span>
+    <span class="block text-muted-foreground">Newest edits first.</span>
+  </Text>
+  <form id="search-form" class="mt-8">
+    <label for="search" class="block text-xs font-medium text-foreground">Search</label>
+    <input id="search" name="q" autocomplete="off" class:list={["mt-2 h-10", field]} />
+    <div class="mt-4">
+      <Button type="submit" variant="muted" size="sm">Search</Button>
+    </div>
+  </form>
+  <div class="mt-8">
+    <Button id="new-note" type="button" size="sm">New note</Button>
+  </div>
+  <ul id="note-list" class="mt-8"></ul>
+  <Text id="library-empty" tag="p" variant="textSM" class="mt-8 hidden text-muted-foreground">
+    No notes on this page.
+  </Text>
+  <Text id="library-message" tag="p" variant="textSM" class="mt-4 text-muted-foreground"></Text>
+  <div id="pager" class="is-hidden mt-6 flex items-center gap-4">
+    <button id="newer" type="button" class="text-sm font-medium text-foreground">Newer</button>
+    <Text id="page-label" tag="p" variant="textSM" class="text-muted-foreground"></Text>
+    <button id="older" type="button" class="text-sm font-medium text-foreground">Older</button>
+  </div>
+</div>

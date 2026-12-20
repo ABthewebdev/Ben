@@ -1,0 +1,33 @@
+---
+// Fundations
+import Button from "@/components/fundations/elements/Button.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+// Components
+import Library from "@/components/app/Library.astro";
+import Editor from "@/components/app/Editor.astro";
+---
+
+<div id="workspace" class="hidden">
+  <header class="border-b border-muted">
+    <Wrapper class="flex items-center justify-between py-6">
+      <Text tag="p" variant="textLG" class="font-serif">Notes</Text>
+      <div class="flex items-center gap-4">
+        <Text id="who" tag="p" variant="textSM" class="text-muted-foreground"></Text>
+        <Button id="logout" type="button" variant="muted" size="xs">Log out</Button>
+      </div>
+    </Wrapper>
+  </header>
+  <section>
+    <Wrapper class="py-24">
+      <div class="grid gap-1 lg:grid-cols-12">
+        <div class="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+          <Library />
+        </div>
+        <div class="lg:col-span-8">
+          <Editor />
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+</div>
