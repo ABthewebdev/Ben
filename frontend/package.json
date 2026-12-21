@@ -13,10 +13,8 @@
   },
   "dependencies": {
     "@tailwindcss/forms": "^0.5.11",
-    "astro": "^7.5.2"
-  },
-  "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"
   }
 }

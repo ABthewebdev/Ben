@@ -1,12 +1,31 @@
 @import "tailwindcss";
 @import "./colors.css";
-@import "./fonts.css";
+@import "./gradients.css";
 @plugin "@tailwindcss/forms";
 
-html {
-  color-scheme: light;
+@theme {
+  --font-display: "InterDisplay", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+  --shadow-dimensional:
+    inset 0 0 0.5px 1px hsla(0, 0%, 100%, 0.1), 0 0 0 1px hsla(0, 0%, 0%, 0.08),
+    0 0.3px 0.4px hsla(0, 0%, 0%, 0.05), 0 0.9px 1.5px hsla(0, 0%, 0%, 0.08),
+    0 3.5px 6px hsla(0, 0%, 0%, 0.18);
 }
 
-.is-hidden {
-  display: none !important;
+:root {
+  font-family: Inter, sans-serif;
+  font-feature-settings:
+    "liga" 1,
+    "calt" 1;
+}
+
+@supports (font-variation-settings: normal) {
+  :root {
+    font-family: InterVariable, sans-serif;
+  }
+}
+
+.htmx-request {
+  opacity: 0.55;
 }

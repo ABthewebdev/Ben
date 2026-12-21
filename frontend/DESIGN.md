@@ -1,15 +1,16 @@
 # Notes frontend
 
-Read this before creating or changing the notes UI. It is the design architecture for this app. The API contract is `backend/DATABASE.md`. The visual language is Alfred: tokens, type, `Text`, `Button`, `field`, and `Wrapper`. Lightning, chat, calendar, voice, and sharing are out of this version.
+Read this before creating or changing the notes UI. It is the behavior for this app. The API contract is `backend/DATABASE.md`. The visual language is Flabbergasted: read `../.cursor/skills/flabbergasted-design/SKILL.md` before changing type, color, spacing, or components. Lightning, chat, calendar, voice, and sharing are out of this version.
 
-The browser keeps three values: the last saved note, unsaved local edits, and an optional preview. Pages stay thin. Sections live in `src/components/app/`. The client script is the only place that talks to `/api/`.
+The browser keeps three values: the last saved note, unsaved local edits, and an optional preview. Pages stay thin. `src/pages/index.astro` is the shell. Fragment routes under `src/pages/fragments/` return HTML for HTMX. `src/lib/django.mjs` is the only module that calls `/api/`. Read `../htmx/htmx-guidance.md` before changing `hx-*` attributes.
 
 ## Shell
 
 ```text
 AppLayout:
-    load Switzer and IBM Plex Serif
-    load colors.css tokens through global.css
+    load Inter, InterDisplay, and Geist Mono
+    load Flabbergasted tokens through global.css
+    one max-w-7xl column with a secondary hairline
     no marketing navigation, footer, or smooth-scroll library
 
 index:
@@ -18,17 +19,17 @@ index:
     start the client
 
 Gate (signed out):
-    serif heading, two lines, second line muted
-    one grey card
+    display heading, then one muted sentence
     username and password, labels above the fields, no placeholders
-    one button: Sign up or Log in
+    one accent button: Sign up or Log in
     a text control switches the mode
-    field errors stay in the card
+    field errors stay under the form
+    a stripe and mesh panel sits beside the form on large screens
 
 Workspace (signed in):
     hairline header: wordmark, username, Log out
-    12 columns, 4px gap
-    library sticky on the left (4)
+    12 columns
+    library sticky on the left (4), hairline against the editor
     editor on the right (8)
 ```
 
@@ -50,7 +51,7 @@ Editor:
     an empty editor explains that nothing is open
 
 Board:
-    grey cards, 4px gap, square corners
+    muted cards, 1px gap, square corners
     column name, then cards split by hairline
     Earlier, Later, Up, and Down change array order
     Add column is the button for that block

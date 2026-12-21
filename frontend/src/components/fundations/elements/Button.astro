@@ -1,97 +1,104 @@
 ---
 const {
-  variant = "default",
-  size = "base",
+  variant,
+  size,
+  onlyIconSize,
   iconOnly = false,
   gap,
   isLink = false,
   class: className,
   ...rest
 } = Astro.props;
-
 const defaultClass = [
   "text-background",
   "bg-foreground",
-  "hover:bg-foreground/90",
-  "focus-visible:outline-foreground",
+  "hover:bg-foreground/80",
+  "focus:outline-foreground",
 ];
 const accentClass = [
-  "text-background",
-  "bg-accent",
-  "hover:bg-accent/90",
-  "focus-visible:outline-accent",
-];
-const inverseClass = [
   "text-foreground",
-  "bg-background",
-  "hover:bg-background/90",
-  "focus-visible:outline-background",
+  "bg-accent",
+  "hover:bg-accent/80",
+  "focus:outline-accent",
 ];
 const mutedClass = [
   "text-foreground",
-  "bg-muted",
-  "hover:bg-muted/70",
-  "focus-visible:outline-foreground",
+  "bg-secondary",
+  "hover:bg-secondary/70",
+  "focus:outline-secondary",
 ];
-
+const alternativeClass = [
+  "text-background",
+  "bg-meshLightBlue",
+  "hover:bg-meshYellow",
+  "focus:outline-foreground",
+];
+// Size
 const sizes = {
-  xxs: ["h-7", "px-3", "text-xs", "rounded-sm"],
-  xs: ["h-8", "px-3.5", "text-xs", "rounded-sm"],
-  sm: ["h-9", "px-4", "text-sm", "rounded-md"],
-  base: ["h-10", "px-5", "text-sm", "rounded-md"],
-  md: ["h-11", "px-6", "text-base", "rounded-md"],
-  lg: ["h-12", "px-7", "text-base", "rounded-lg"],
-  xl: ["h-14", "px-8", "text-lg", "rounded-lg"],
+  xxs: ["h-7.5", "px-5", "py-2", "text-xs"],
+  xs: ["h-9", "px-6", "py-3", "text-xs"],
+  sm: ["h-10", "px-6", "py-3", "text-sm"],
+  base: ["h-11", "px-8", "py-4", "text-base"],
+  md: ["h-12", "px-8", "py-4", "text-md"],
+  lg: ["h-13", "px-8", "py-4", "text-lg"],
+  xl: ["h-14", "px-8", "py-4", "text-lg"],
 };
+// Icon size
 const iconSizes = {
-  xxs: ["size-7", "text-xs", "rounded-sm"],
-  xs: ["size-8", "text-xs", "rounded-sm"],
-  sm: ["size-9", "text-sm", "rounded-md"],
-  base: ["size-10", "text-sm", "rounded-md"],
-  md: ["size-11", "text-base", "rounded-md"],
-  lg: ["size-12", "text-base", "rounded-lg"],
-  xl: ["size-14", "text-lg", "rounded-lg"],
+  xxs: ["size-7.5", "py-2", "text-xs"],
+  xs: ["size-9", "text-xs"],
+  sm: ["size-10", "text-sm"],
+  base: ["size-11", "text-base"],
+  md: ["size-12", "text-md"],
+  lg: ["size-13", "text-lg"],
+  xl: ["size-14", "text-base"],
 };
+// Gaps
 const gapMap = {
-  xs: ["gap-1.5"],
-  sm: ["gap-2"],
-  base: ["gap-3"],
-  md: ["gap-4"],
-  lg: ["gap-6"],
+  xs: ["gap-2"],
+  sm: ["gap-4"],
+  base: ["gap-8"],
+  md: ["gap-10"],
+  lg: ["gap-12"],
 };
 const variantClass = {
   default: defaultClass,
   accent: accentClass,
   muted: mutedClass,
-  inverse: inverseClass,
+  alternative: alternativeClass,
   none: [],
 };
-const sizeClass = iconOnly ? iconSizes[size] || [] : sizes[size] || [];
-const gapClass = !iconOnly && gap ? gapMap[gap] || [] : [];
+const sizeClass = iconOnly ? iconSizes[size] : sizes[size] || [];
+const gapClass = !iconOnly && gap ? gapMap[gap] : [];
 const additionalClasses = className ? className.split(" ") : [];
-const baseClass =
-  variant === "none"
-    ? []
-    : [
-        "inline-flex",
-        "items-center",
-        "justify-center",
-        "font-medium",
-        "whitespace-nowrap",
-        "transition",
-        "duration-150",
-        "ease-out",
-        "active:translate-y-px",
-        "focus-visible:outline-2",
-        "focus-visible:outline-offset-2",
-        "motion-reduce:transition-none",
-      ];
-const classes = [...baseClass, ...(variantClass[variant] || []), ...sizeClass, ...gapClass, ...additionalClasses];
+const baseClass = [
+  "flex",
+  "justify-center",
+  "text-center",
+  "font-medium",
+  "items-center",
+  " rounded-full",
+  "transition-colors",
+  "ease-in-out",
+  "duration-500",
+  "focus:outline",
+  "focus:outline-2 outline-inset",
+];
 ---
 
 {
   isLink ? (
-    <a class:list={classes} {...rest}>
+    <a
+      href={rest.href}
+      class:list={[
+        ...baseClass,
+        ...(variantClass[variant] || []),
+        ...sizeClass,
+        ...gapClass,
+        ...additionalClasses,
+      ]}
+      {...rest}
+    >
       {iconOnly ? (
         <slot name="icon" />
       ) : (
@@ -103,7 +110,16 @@ const classes = [...baseClass, ...(variantClass[variant] || []), ...sizeClass, .
       )}
     </a>
   ) : (
-    <button class:list={classes} {...rest}>
+    <button
+      class:list={[
+        ...baseClass,
+        ...(variantClass[variant] || []),
+        ...sizeClass,
+        ...gapClass,
+        ...additionalClasses,
+      ]}
+      {...rest}
+    >
       {iconOnly ? (
         <slot name="icon" />
       ) : (

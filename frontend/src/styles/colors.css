@@ -1,7 +1,58 @@
 @theme {
-  --color-background: oklch(1 0 0);
-  --color-foreground: oklch(0.23 0.002 90);
-  --color-muted: oklch(0.94 0.005 80);
-  --color-muted-foreground: oklch(0.52 0.006 80);
-  --color-accent: oklch(0.52 0.24 266);
+  /* Near black page and white ink, also the default button */
+  --color-background: oklch(0.145 0 0);
+  --color-foreground: oklch(0.985 0 0);
+  --color-muted-foreground: oklch(0.708 0 0);
+  /* Panels, cards and field fills */
+  --color-muted: oklch(0.205 0 0);
+  /* Raised panels, the muted button, hairlines and the base stripes */
+  --color-secondary: oklch(0.269 0 0);
+  /* Violet: the accent button, focus rings, highlights and the CTA panel */
+  --color-accent: oklch(50.89% 0.233 290.96);
+  /* Light violet for links and hovers on the dark ground */
+  --color-accent-light: oklch(69% 0.147 297.95);
+
+  /* Stripes */
+  --background-image-base-vertical-stripes: repeating-linear-gradient(
+    to right,
+    var(--color-secondary) 0px,
+    var(--color-secondary) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  --background-image-accent-vertical-stripes: repeating-linear-gradient(
+    to right,
+    var(--color-accent) 0px,
+    var(--color-accent) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  --background-image-light-vertical-stripes: repeating-linear-gradient(
+    to right,
+    var(--color-foreground) 0px,
+    var(--color-foreground) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  --background-image-base-horizontal-stripes: repeating-linear-gradient(
+    to bottom,
+    var(--color-secondary) 0px,
+    var(--color-secondary) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  --background-image-accent-horizontal-stripes: repeating-linear-gradient(
+    to bottom,
+    var(--color-accent) 0px,
+    var(--color-accent) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  --background-image-light-horizontal-stripes: repeating-linear-gradient(
+    to bottom,
+    var(--color-foreground) 0px,
+    var(--color-foreground) 1px,
+    transparent 1px,
+    transparent 8px
+  );
 }

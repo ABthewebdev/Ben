@@ -1,0 +1,12 @@
+---
+const { class: className, ...rest } = Astro.props;
+---
+
+<div
+  {...rest}
+  aria-hidden="true"
+  class={`absolute hidden  size-5 lg:flex items-center justify-center pointer-events-none ${className}`}
+>
+  <div class="absolute w-full h-px bg-foreground"></div>
+  <div class="absolute h-full w-px bg-foreground"></div>
+</div>

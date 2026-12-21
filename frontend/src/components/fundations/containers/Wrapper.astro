@@ -1,14 +1,22 @@
 ---
 interface Props {
-  variant?: "standard" | "prose";
-  class?: string;
+  variant?: "standard" | "paddinglessDesktop" | "prose"; // Define any variants you need
+  class?: string; // Optional prop for additional classes
+  id?: string; // Optional prop for additional classes
 }
 const { variant = "standard", class: extraClass = "" } = Astro.props;
+// Map each variant to its specific classes
 const variantClasses = {
-  standard: "max-w-340 2xl:max-w-380 mx-auto px-4 lg:px-12 w-full",
+  // Standard wrapper
+  standard: " 2xl:px-12 w-full px-8   overflow-hidden xl:overflow-visible",
+  paddinglessDesktop:
+    "mx-auto max-w-7xl px-4 xl:px-0 overflow-hidden xl:overflow-visible",
+
+  // Prose styles
   prose:
-    "prose max-w-2xl text-muted-foreground prose-headings:text-foreground prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-pretty prose-strong:text-foreground prose-a:text-foreground prose-a:no-underline prose-blockquote:text-foreground prose-blockquote:border-muted prose-code:text-foreground prose-hr:border-muted prose-li:marker:text-muted-foreground",
+    "prose prose-invert w-full max-w-none text-muted-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-headings:font-medium prose-headings:text-foreground prose-strong:font-medium prose-strong:text-foreground prose-em:text-foreground prose-a:text-foreground prose-a:no-underline prose-a:border-b prose-a:border-foreground prose-a:transition-colors prose-a:duration-200 prose-a:hover:text-accent-light prose-a:hover:border-accent-light prose-code:text-accent-light prose-code:font-normal prose-code:before:content-none prose-code:after:content-none prose-pre:bg-muted prose-pre:border prose-pre:border-secondary prose-pre:rounded-xl prose-pre:scrollbar-hide prose-ul:[list-style-type:'///'] prose-li:marker:text-accent-light prose-ol:marker:text-accent-light prose-blockquote:text-muted-foreground prose-blockquote:border-l-accent prose-blockquote:font-normal prose-hr:border-secondary prose-th:text-foreground prose-td:text-muted-foreground prose-thead:border-secondary prose-tr:border-secondary prose-figcaption:text-muted-foreground prose-img:w-full",
 };
+// Combine the classes for the specified variant with any extra classes
 const classes = `${variantClasses[variant]} ${extraClass}`.trim();
 ---
 

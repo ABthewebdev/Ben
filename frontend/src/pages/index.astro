@@ -1,14 +1,9 @@
 ---
-import AppLayout from "@/layouts/AppLayout.astro";
-import Gate from "@/components/app/Gate.astro";
-import Workspace from "@/components/app/Workspace.astro";
+import AppLayout from "../layouts/AppLayout.astro";
 ---
 
 <AppLayout>
-  <Gate />
-  <Workspace />
+  <div id="app" hx-get="/fragments/session" hx-trigger="load" hx-swap="innerHTML strip:false">
+    <p class="px-8 py-32 text-base text-muted-foreground">Checking the session.</p>
+  </div>
 </AppLayout>
-<script>
-  import { start } from "../scripts/app.js";
-  start();
-</script>

@@ -1,5 +1,7 @@
-from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.forms import UserCreationForm
+from allauth.account.forms import LoginForm, SignupForm
+from allauth.account.internal.flows.logout import logout as account_logout
+from allauth.account.internal.flows.signup import complete_signup
+from allauth.core.internal.ratelimit import consume as consume_rate
 from django.db import transaction
 from django.db.models import Prefetch, Q
 from django.views.decorators.csrf import ensure_csrf_cookie
@@ -42,6 +44,26 @@ def enforce_csrf(request):
 
 def public_user(user):
     return {"id": user.id, "username": user.username}
+
+
+def _rate_limited(request, action):
+    usage = consume_rate(request, app="allauth.account", action=action)
+    return usage is None
+
+
+def _signup_errors(form):
+    errors = {}
+    if form.errors.get("username"):
+        errors["username"] = [str(item) for item in form.errors["username"]]
+    password_errors = [str(item) for item in form.errors.get("password1", [])]
+    password_errors += [str(item) for item in form.errors.get("password2", [])]
+    if password_errors:
+        errors["password"] = password_errors
+    if form.errors.get("__all__"):
+        errors["non_field_errors"] = [str(item) for item in form.errors["__all__"]]
+    if not errors:
+        errors["non_field_errors"] = ["Could not create the account."]
+    return errors
 
 
 def note_queryset(user):
@@ -138,22 +160,14 @@ def signup_view(request):
     password = data.get("password", "")
     if not isinstance(username, str) or not isinstance(password, str):
         raise ValidationError({"non_field_errors": ["Username and password must be strings."]})
-    form = UserCreationForm(
-        data={"username": username, "password1": password, "password2": password}
-    )
+    if _rate_limited(request, "signup"):
+        return app_error(429, "Too many requests. Please try again later.")
+    form = SignupForm(data={"username": username, "password1": password})
     if not form.is_valid():
-        errors = {}
-        if form.errors.get("username"):
-            errors["username"] = [str(item) for item in form.errors["username"]]
-        password_errors = [str(item) for item in form.errors.get("password1", [])]
-        password_errors += [str(item) for item in form.errors.get("password2", [])]
-        if password_errors:
-            errors["password"] = password_errors
-        if form.errors.get("__all__"):
-            errors["non_field_errors"] = [str(item) for item in form.errors["__all__"]]
-        return Response(errors, status=400)
-    user = form.save()
-    login(request, user)
+        return Response(_signup_errors(form), status=400)
+    user = form.save(request)
+    # complete_signup starts the session and returns a redirect. This API returns JSON.
+    complete_signup(request, user=user)
     return Response(public_user(user), status=201)
 
 
@@ -169,17 +183,20 @@ def login_view(request):
     password = data.get("password", "")
     if not isinstance(username, str) or not isinstance(password, str):
         return app_error(400, "Invalid username or password")
-    user = authenticate(request, username=username, password=password)
-    if user is None:
+    # A spent limit uses the same body as a bad password, so it does not reveal which usernames exist.
+    if _rate_limited(request, "login"):
         return app_error(400, "Invalid username or password")
-    login(request, user)
-    return Response(public_user(user))
+    form = LoginForm(request=request, data={"login": username, "password": password})
+    if not form.is_valid() or form.user is None:
+        return app_error(400, "Invalid username or password")
+    form.login(request)
+    return Response(public_user(form.user))
 
 
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def logout_view(request):
-    logout(request)
+    account_logout(request, show_message=False)
     return Response(status=204)
 
 

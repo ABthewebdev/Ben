@@ -1,19 +1,25 @@
 ---
-import "@/styles/global.css";
-import Fonts from "@/components/fundations/head/Fonts.astro";
+import "../styles/global.css";
 ---
 
-<!doctype html>
-<html lang="en">
+<html lang="en" class="selection:bg-foreground selection:text-background">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="htmx-config" content='{"allowEmptySwapAfterOOB":true}' />
     <title>Notes</title>
-    <Fonts />
+    <link rel="preconnect" href="https://rsms.me/" />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
   </head>
-  <body class="bg-background font-sans text-foreground antialiased">
-    <slot />
+  <body class="min-h-svh bg-background font-sans text-foreground">
+    <div class="mx-auto min-h-svh w-full max-w-7xl border-b border-secondary xl:border-x">
+      <slot />
+    </div>
+    <script is:inline src="/htmx.min.js"></script>
   </body>
 </html>
